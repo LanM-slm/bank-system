@@ -19,52 +19,131 @@ class WriteAccount:
         except FileNotFoundError:
             print('Files account is not exist!')
 
+class WriteObject:
+    @staticmethod
+    def idx_U(obj, users):
+        for idx, user in enumerate(users):
+            if user['name'] == obj.name:
+                return idx
+
 class User:
-    def __init__(self, name, balance=0, transactions=[], checks=[]):
+    def __init__(self, name, balance=0, saving=0, transactions=[]):
         self.__name = name
         self.__balance = balance
         self.__transactions = transactions
-        self.__checks = checks
+        self.__saving = saving
     @property
     def name(self):
         return self.__name
     @name.setter
     def name(self, n):
         if len(n) > 15 and type(n) == int:
-            print('Enter current name!')
+            print('*Invalid input!')
         else:
             self.__name = n
     @property
     def balance(self):
         return self.__balance
+    @balance.setter
+    def balance(self, amount):
+        self.__balance = amount
+    @property
+    def saving(self):
+        return self.__saving
+    @saving.setter
+    def saving(self, amount):
+        self.__saving = amount
     @property
     def transactions(self):
         return self.__transactions
-    @property
-    def checks(self):
-        return self.__checks
     def to_dict(self):
         return {'name': self.__name,
                 'balance': self.__balance,
-                'transactions': self.__transactions,
-                'checks': self.__checks}
-    
+                'saving': self.__saving,
+                'transactions': self.__transactions}
+
 class Bank:
     bank_name = 'Central Bank'
-    def __init__(self):
-        self.acc_total = 0
+    acc_total = 0
+    transfer = 0
+    deposit = 0
+    withdraw = 0
     @staticmethod
     def find_acc(user_name, open_acc):
         if open_acc == []:
-            return False
+            return False, None
         for user in open_acc:
             if user['name'] == user_name:
-                return True
+                return True, User(user['name'], user['balance'], user['saving'], user['transactions'],)
         else:
-            return False
-
+            return False, None
+    @staticmethod
+    def check_acc_type(users, user_name):
+        for user in users:
+            if user['name'] == user:
+                if user['checks'] == 'main':
+                    return 'main'
+                else:
+                    return 'saving'
+        
     def add_account(self, name, open_acc):
         new_acc = User(name)
+        Bank.acc_total += 1
         open_acc.append(new_acc.to_dict())
+    def view_acc(self, obj, open_acc):
+        print(obj.to_dict())
+    @classmethod
+    def statistic(cls):
+        print('TODAYS TRACKERS')
+        print(20 * '=')
+        print(f'Bank name: {cls.bank_name}')
+        print(f'Registers: {cls.acc_total}')
+        print(f'Transfers: {cls.transfer}')
+        print(f'Deposits: {cls.deposit}')
+        print(f'Withdraws: {cls.withdraw}')
 
+class BankAccount(Bank):
+    def deposit(self, user, amount):
+        balance = user.balance + amount
+        user.balance = balance
+        user.transactions.append(f'+${amount}(main)')
+        Bank.deposit += 1
+    def withdraw(self, user, amount):
+        if amount > user.balance:
+            print('Not enough funds!')
+            return False
+        balance = user.balance - amount
+        user.balance = balance
+        user.transactions.append(f'-${amount}(main)')
+        Bank.withdraw += 1
+        return True
+    def transfer(self, user, amount, saving_acc):
+        if amount > user.balance:
+            print('Not enough funds!')
+            return False
+        user.balance -= amount
+        user.transactions.append(f'-${amount}(main)')
+        saving_acc.deposit(user, amount)
+        Bank.transfer += 1
+        return True
+
+class SavingAccount(Bank):
+    def deposit(self, user, amount):
+        balance = user.saving + amount
+        user.saving = balance
+        user.transactions.append(f'+${amount}(saving)')
+        Bank.deposit += 1
+    def procent(self, user):
+        procent = user.saving * 0.05
+        user.saving += round(procent)
+    def transfer(self, user, amount, bank_acc):
+        if amount > user.saving:
+            print('Not enough funds!')
+            return False
+        bank_acc.deposit(user, amount)
+        saving = user.saving - amount
+        user.saving = saving
+        user.transactions.append(f'-${amount}(saving)')
+        Bank.transfer += 1
+        return True
 

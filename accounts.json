@@ -1,8 +1,41 @@
 [
     {
         "name": "Lana",
-        "balance": 0,
-        "transactions": [],
-        "checks": []
+        "balance": 1700,
+        "saving": 1292,
+        "transactions": [
+            "+$700(main)",
+            "+$800(saving)",
+            "+$500(main)",
+            "-$200(main)",
+            "+$300(main)",
+            "-$300(saving)",
+            "-$100(main)",
+            "-$100(main)",
+            "+$100(saving)",
+            "+$300(saving)",
+            "-$200(main)",
+            "+$200(saving)",
+            "+$800(main)"
+        ]
+    },
+    {
+        "name": "Vika",
+        "balance": 300,
+        "saving": 600,
+        "transactions": [
+            "+$900(main)",
+            "-$600(main)",
+            "+$600(saving)"
+        ]
+    },
+    {
+        "name": "Meri",
+        "balance": 500,
+        "saving": 0,
+        "transactions": [
+            "+$800(main)",
+            "-$300(main)"
+        ]
     }
 ]
