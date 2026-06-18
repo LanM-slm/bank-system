@@ -2,6 +2,7 @@ from classes import Bank, User
 from classes import OpenAccount, WriteAccount 
 from classes import BankAccount, SavingAccount
 from classes import WriteObject
+from datetime import *
 
 def name_check(bank, open_acc):
     while True:
@@ -197,7 +198,5 @@ def main():
             print('\nBye, bye!')
             exit()
 
-#Повтор имени
 #datetime
-#comments
 main()

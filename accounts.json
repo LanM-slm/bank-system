@@ -1,8 +1,8 @@
 [
     {
         "name": "Lana",
-        "balance": 1700,
-        "saving": 1292,
+        "balance": 2100,
+        "saving": 825,
         "transactions": [
             "+$700(main)",
             "+$800(saving)",
@@ -16,7 +16,12 @@
             "+$300(saving)",
             "-$200(main)",
             "+$200(saving)",
-            "+$800(main)"
+            "+$800(main)",
+            "+$400(main)",
+            "-$400(saving)",
+            "+$67(main)",
+            "-$67(main)",
+            "-$67(saving)"
         ]
     },
     {
@@ -36,6 +41,36 @@
         "transactions": [
             "+$800(main)",
             "-$300(main)"
+        ]
+    },
+    {
+        "name": "Vikashka",
+        "balance": 155975000,
+        "saving": 25000,
+        "transactions": [
+            "+$156000000(main)",
+            "-$25000(main)",
+            "+$25000(saving)"
+        ]
+    },
+    {
+        "name": "Lia",
+        "balance": 81000,
+        "saving": 9000,
+        "transactions": [
+            "+$90000(main)",
+            "-$9000(main)",
+            "+$9000(saving)"
+        ]
+    },
+    {
+        "name": "Valera",
+        "balance": 0,
+        "saving": 0,
+        "transactions": [
+            "+$90000(main)",
+            "-$9000(main)",
+            "+$9000(saving)"
         ]
     }
 ]

@@ -1,5 +1,6 @@
 import json
 
+#read a file
 class OpenAccount:
     @staticmethod
     def open():
@@ -10,6 +11,7 @@ class OpenAccount:
         except FileNotFoundError:
             print('Files of accounts is not exist!')
 
+#write changes
 class WriteAccount:
     @staticmethod
     def write(data):
@@ -19,6 +21,7 @@ class WriteAccount:
         except FileNotFoundError:
             print('Files account is not exist!')
 
+#index of changed element in the file
 class WriteObject:
     @staticmethod
     def idx_U(obj, users):
@@ -26,6 +29,7 @@ class WriteObject:
             if user['name'] == obj.name:
                 return idx
 
+#main class for creating user 
 class User:
     def __init__(self, name, balance=0, saving=0, transactions=[]):
         self.__name = name
@@ -62,6 +66,7 @@ class User:
                 'saving': self.__saving,
                 'transactions': self.__transactions}
 
+#main class that tracks actions
 class Bank:
     bank_name = 'Central Bank'
     acc_total = 0
@@ -141,6 +146,7 @@ class SavingAccount(Bank):
             print('Not enough funds!')
             return False
         bank_acc.deposit(user, amount)
+        bank_acc.withdraw(user, amount)
         saving = user.saving - amount
         user.saving = saving
         user.transactions.append(f'-${amount}(saving)')
