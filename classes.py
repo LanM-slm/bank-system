@@ -1,4 +1,5 @@
 import json
+from datetime import *
 
 #read a file
 class OpenAccount:
@@ -31,11 +32,12 @@ class WriteObject:
 
 #main class for creating user 
 class User:
-    def __init__(self, name, balance=0, saving=0, transactions=[]):
+    def __init__(self, name, balance=0, saving=0, transactions=[], log=0):
         self.__name = name
         self.__balance = balance
         self.__transactions = transactions
         self.__saving = saving
+        self.__log = log
     @property
     def name(self):
         return self.__name
@@ -60,11 +62,18 @@ class User:
     @property
     def transactions(self):
         return self.__transactions
+    @property
+    def log(self):
+        return self.__log
+    @log.setter
+    def log(self, time):
+        self.__log = time
     def to_dict(self):
         return {'name': self.__name,
                 'balance': self.__balance,
                 'saving': self.__saving,
-                'transactions': self.__transactions}
+                'transactions': self.__transactions,
+                'log(saving)': self.__log}
 
 #main class that tracks actions
 class Bank:
@@ -79,7 +88,7 @@ class Bank:
             return False, None
         for user in open_acc:
             if user['name'] == user_name:
-                return True, User(user['name'], user['balance'], user['saving'], user['transactions'],)
+                return True, User(user['name'], user['balance'], user['saving'], user['transactions'], user['log(saving)'])
         else:
             return False, None
     @staticmethod
@@ -134,13 +143,27 @@ class BankAccount(Bank):
 
 class SavingAccount(Bank):
     def deposit(self, user, amount):
-        balance = user.saving + amount
-        user.saving = balance
-        user.transactions.append(f'+${amount}(saving)')
-        Bank.deposit += 1
+        if user.log == 0:
+            now = datetime.now()
+            user.log = now.isoformat()
+            balance = user.saving + amount
+            user.saving = balance
+            user.transactions.append(f'+${amount}(saving)')
+            Bank.deposit += 1
+        else:
+            balance = user.saving + amount
+            user.saving = balance
+            user.transactions.append(f'+${amount}(saving)')
+            Bank.deposit += 1
     def procent(self, user):
-        procent = user.saving * 0.05
-        user.saving += round(procent)
+        now = datetime.now()
+        t = timedelta(days=30)
+        if now - datetime.fromisoformat(user.log) >= t:
+            procent = user.saving * 0.05
+            user.saving += round(procent)
+            user.log = datetime.now().isoformat()
+        else:
+            return
     def transfer(self, user, amount, bank_acc):
         if amount > user.saving:
             print('Not enough funds!')

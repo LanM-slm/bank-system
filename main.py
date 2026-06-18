@@ -2,7 +2,6 @@ from classes import Bank, User
 from classes import OpenAccount, WriteAccount 
 from classes import BankAccount, SavingAccount
 from classes import WriteObject
-from datetime import *
 
 def name_check(bank, open_acc):
     while True:
@@ -98,28 +97,31 @@ def second(bank, open_acc, write_acc):
 
 def third(bank, open_acc, write_acc, bank_acc, saving_acc, write_idx):
     obj = name_check2(bank, open_acc, write_acc)
-    while True:
-        try:
-            acc = input('You want to deposit money into your main/saving account? ').lower().strip()
-            if acc == 'main':
-                amt = amount()
-                bank_acc.deposit(obj, amt)
-                write_changes(obj, open_acc, write_acc, write_idx)
-                print('Deposit successfull!')
-                break
-            elif acc == 'saving':
-                amt = amount()
-                saving_acc.deposit(obj, amt)
-                saving_acc.procent(obj)
-                write_changes(obj, open_acc, write_acc, write_idx)
-                print('Deposit successfull!')
-                break
-            else:
-                print('Invalid input!')
-                continue
-        except KeyboardInterrupt:
-            print('\nBye, bye!')
-            exit()
+    if obj == None:
+        return 
+    else:
+        while True:
+            try:
+                acc = input('You want to deposit money into your main/saving account? ').lower().strip()
+                if acc == 'main':
+                    amt = amount()
+                    bank_acc.deposit(obj, amt)
+                    write_changes(obj, open_acc, write_acc, write_idx)
+                    print('Deposit successfull!')
+                    break
+                elif acc == 'saving':
+                    amt = amount()
+                    saving_acc.deposit(obj, amt)
+                    saving_acc.procent(obj)
+                    write_changes(obj, open_acc, write_acc, write_idx)
+                    print('Deposit successfull!')
+                    break
+                else:
+                    print('Invalid input!')
+                    continue
+            except KeyboardInterrupt:
+                print('\nBye, bye!')
+                exit()
 
 def fourth(bank, bank_acc, saving_acc, open_acc, write_acc, write_idx):
     while True:
