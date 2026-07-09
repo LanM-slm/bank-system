@@ -1,0 +1,29 @@
+[
+    {
+        "name": "Lana",
+        "balance": 0,
+        "saving": 3200,
+        "transactions": [
+            "+$900(saving)",
+            "+$900(saving)",
+            "+$800(saving)",
+            "+$600(main)",
+            "+$600(saving)",
+            "-$600(main)",
+            "+$600(main)",
+            "-$600(main)",
+            "-$600(saving)",
+            "+$600(main)",
+            "-$600(main)",
+            "+$600(saving)"
+        ],
+        "log(saving)": "2026-06-18T19:30:09.446607"
+    },
+    {
+        "name": "Dscs",
+        "balance": 0,
+        "saving": 0,
+        "transactions": [],
+        "log(saving)": 0
+    }
+]
